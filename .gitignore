@@ -1,0 +1,10 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+.DS_Store
+
+# Full-size renders; regenerate with mockups/render.sh, `Olivine --render-faces <dir>` or Scripts/screenshots.sh
+mockups/renders/
+renders/
+face-renders/

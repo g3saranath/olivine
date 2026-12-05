@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olivine — Faces on the desktop</title>
+  <link rel="stylesheet" href="olivine.css" />
+  <script src="olivine.js"></script>
+  <script src="faces.js"></script>
+</head>
+<body>
+  <main class="desktop">
+    <div class="wallpaper"><div data-render="contours"></div></div>
+
+    <header class="menubar">
+      <div class="mb-left">
+        <span class="mb-apple">&#xF8FF;</span>
+        <strong>Finder</strong>
+        <span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span>
+      </div>
+      <div class="mb-right">
+        <span class="mb-item"><div data-render="mbglyph" data-face="eclipse" data-size="15"></div><span data-render="facetime" data-state="auto"></span></span>
+        <div data-render="icon" data-name="wifi" data-size="16"></div>
+        <div data-render="icon" data-name="battery" data-size="20"></div>
+        <div data-render="icon" data-name="search" data-size="15"></div>
+        <div data-render="icon" data-name="control" data-size="16"></div>
+        <div data-render="heroclock" data-state="auto"></div>
+      </div>
+    </header>
+
+    <div data-render="island" data-face="eclipse" data-state="auto"></div>
+
+    <div class="hero-grid">
+      <div class="hero-row">
+        <div data-render="facewidget" data-face="eclipse" data-size="large" data-state="auto"></div>
+        <div class="hero-col">
+          <div data-render="facewidget" data-face="ascent" data-size="medium" data-state="auto"></div>
+          <div data-render="facewidget" data-face="rings" data-size="medium" data-state="auto"></div>
+        </div>
+        <div class="hero-col">
+          <div data-render="facewidget" data-face="tide" data-size="small" data-state="auto"></div>
+          <div data-render="facewidget" data-face="dots" data-size="small" data-state="auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-caption">One session, five faces. The timer grows out of the notch; each widget wears the face you choose.</div>
+  </main>
+</body>
+</html>

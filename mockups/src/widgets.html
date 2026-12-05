@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olivine — WidgetKit family</title>
+  <link rel="stylesheet" href="olivine.css" />
+  <script src="olivine.js"></script>
+</head>
+<body>
+  <main class="board" style="width:1800px">
+    <header class="board-head">
+      <div>
+        <div class="kicker">Olivine · 04 — WidgetKit family</div>
+        <h1>Desktop widgets in both appearances</h1>
+        <p>Small, medium and large widgets with interactive App Intent buttons. When macOS tints widgets on the desktop, the geometry still carries the meaning: ticks, squares and rings stay readable without colour.</p>
+      </div>
+      <div data-render="palette"></div>
+    </header>
+
+    <div class="wpanels">
+      <section class="wpanel" data-theme="dark">
+        <div class="wallpaper"><div data-render="contours" data-w="830" data-h="560"></div></div>
+        <div class="wp-label">Dark · Obsidian <span class="dim">Follows the system appearance</span></div>
+        <div class="wp-grid">
+          <div><span class="wl">Large · Focus</span><div data-render="widget" data-size="large" data-state="focus"></div></div>
+          <div class="wp-col">
+            <div><span class="wl">Medium · Flow drift</span><div data-render="widget" data-size="medium" data-state="flow"></div></div>
+            <div class="wp-row">
+              <div><span class="wl">Small · Break</span><div data-render="widget" data-size="small" data-state="break"></div></div>
+              <div><span class="wl">Small · Tinted</span><div data-render="widget" data-size="small" data-state="focus" data-tinted="1"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wpanel" data-theme="light">
+        <div class="wallpaper"><div data-render="contours" data-w="830" data-h="560"></div></div>
+        <div class="wp-label">Light · Alabaster <span class="dim">Same tokens, light variants</span></div>
+        <div class="wp-grid">
+          <div><span class="wl">Large · Break</span><div data-render="widget" data-size="large" data-state="break"></div></div>
+          <div class="wp-col">
+            <div><span class="wl">Medium · Focus</span><div data-render="widget" data-size="medium" data-state="focus"></div></div>
+            <div class="wp-row">
+              <div><span class="wl">Small · Flow drift</span><div data-render="widget" data-size="small" data-state="flow"></div></div>
+              <div><span class="wl">Small · Tinted</span><div data-render="widget" data-size="small" data-state="break" data-tinted="1"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="board-foot">
+      <div class="legend">
+        <span>Text(timerInterval:) <em>ticks live with zero battery cost</em></span>
+        <span>AppIntent buttons <em>pause, +5m, skip without opening the app</em></span>
+      </div>
+      <span>Primary text 17:1 · brass and olive ≥ 6:1 in both appearances</span>
+    </footer>
+  </main>
+</body>
+</html>

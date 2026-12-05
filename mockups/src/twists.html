@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olivine — Floating pill twists</title>
+  <link rel="stylesheet" href="olivine.css" />
+  <script src="olivine.js"></script>
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div>
+        <div class="kicker">Olivine · 02 — Floating pill concepts</div>
+        <h1>Four signature twists, one stark palette</h1>
+        <p>Every concept is shown at the same three moments of a session, so you can compare them fairly: early in a focus block, drifting past the planned end, and on an earned break.</p>
+      </div>
+      <div data-render="palette"></div>
+    </header>
+
+    <div class="tw-grid">
+      <div></div>
+      <div class="col-head" data-state="focus"><div data-render="glyph" data-state="focus"></div>Focus <span class="dim">18:42 left · 1m rest banked</span></div>
+      <div class="col-head" data-state="flow"><div data-render="glyph" data-state="flow"></div>Flow drift <span class="dim">3 min past the block</span></div>
+      <div class="col-head" data-state="break"><div data-render="glyph" data-state="break"></div>Break <span class="dim">04:15 of an earned 5:00</span></div>
+
+      <div class="tw-info">
+        <span class="tw-num">01</span>
+        <h3>Vernier chronometer</h3>
+        <p>A watchmaker's tick scale under a brass hairline. At 00:00 the needle keeps travelling past the horizon into flow instead of ringing.</p>
+        <div class="tags"><span class="tag hot">Recommended</span><span class="tag">Flow drift</span></div>
+      </div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="vernier" data-state="focus"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="vernier" data-state="flow"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="vernier" data-state="break"></div></div>
+
+      <div class="tw-info">
+        <span class="tw-num">02</span>
+        <h3>Split chamber</h3>
+        <p>The capsule itself is the progress bar. Brass sweeps across obsidian and the type inverts exactly where they meet.</p>
+        <div class="tags"><span class="tag">Max glanceability</span></div>
+      </div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="split" data-state="focus" data-width="292"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="split" data-state="flow" data-width="292"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="split" data-state="break" data-width="292"></div></div>
+
+      <div class="tw-info">
+        <span class="tw-num">03</span>
+        <h3>Optical aperture</h3>
+        <p>A brass iris closes as focus deepens and opens wide on break, cueing your eyes to look far away. Doubles as the menu bar glyph.</p>
+        <div class="tags"><span class="tag">Iconic glyph</span></div>
+      </div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="aperture" data-state="focus"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="aperture" data-state="flow"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="aperture" data-state="break"></div></div>
+
+      <div class="tw-info">
+        <span class="tw-num">04</span>
+        <h3>Field ledger</h3>
+        <p>Every five minutes banks a solid block, so an interruption never erases what you've earned. Breaks are round pips, never squares.</p>
+        <div class="tags"><span class="tag hot">Use for the daily record</span></div>
+      </div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="ledger" data-state="focus"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="ledger" data-state="flow"></div></div>
+      <div class="stage tw-cell"><div data-render="pill" data-twist="ledger" data-state="break"></div></div>
+    </div>
+
+    <footer class="board-foot">
+      <div class="legend">
+        <span data-state="focus"><div data-render="glyph" data-state="focus"></div>Focus <em>brass diamond</em></span>
+        <span data-state="flow"><div data-render="glyph" data-state="flow"></div>Flow drift <em>bright brass spark</em></span>
+        <span data-state="break"><div data-render="glyph" data-state="break"></div>Break <em>olive ring</em></span>
+      </div>
+      <span>Every state is colour + shape + label, so nothing depends on telling olive from brass.</span>
+    </footer>
+  </main>
+</body>
+</html>

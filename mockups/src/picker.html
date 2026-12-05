@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olivine — Picking a face</title>
+  <link rel="stylesheet" href="olivine.css" />
+  <script src="olivine.js"></script>
+  <script src="faces.js"></script>
+</head>
+<body>
+  <main class="board" style="width:1800px">
+    <header class="board-head">
+      <div>
+        <div class="kicker">Olivine · 06 — Picking a face</div>
+        <h1>Five faces, your choice</h1>
+        <p>Choose a default face in Settings, give any widget its own through Edit Widget, or switch with one click from the menu bar. Every face uses the same timer, states and accessibility labels.</p>
+      </div>
+      <div data-render="palette"></div>
+    </header>
+
+    <div class="picker-grid">
+      <section class="settings-win">
+        <div class="sw-titlebar">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <div class="sw-title">Faces</div>
+          <div class="sw-tabs">
+            <div class="sw-tab"><div data-render="icon" data-name="gear" data-size="20"></div>General</div>
+            <div class="sw-tab on"><div data-render="mbglyph" data-face="eclipse" data-size="20"></div>Faces</div>
+            <div class="sw-tab"><div data-render="icon" data-name="timer" data-size="20"></div>Sessions</div>
+            <div class="sw-tab"><div data-render="icon" data-name="sound" data-size="20"></div>Sounds</div>
+            <div class="sw-tab"><div data-render="icon" data-name="keyboard" data-size="20"></div>Shortcuts</div>
+          </div>
+        </div>
+
+        <div class="sw-body">
+          <div class="sw-head">
+            <h3>Face</h3>
+            <p>Used by the notch island, floating pill and menu bar. Changes apply right away.</p>
+          </div>
+          <div class="face-picks" id="picks" role="radiogroup" aria-label="Face"></div>
+
+          <div class="sw-lower">
+            <div class="preview-card" data-state="focus">
+              <div data-render="face" data-face="eclipse" data-state="focus" data-size="300"></div>
+              <span class="seg"><span class="on">Focus</span><span>Flow drift</span><span>Break</span></span>
+            </div>
+
+            <div class="form-col">
+              <div class="form-label">Show the timer in</div>
+              <div class="form-group">
+                <div class="form-row"><div>Notch island<span class="sub">Grows out of the notch on MacBook displays</span></div><span class="switch on"></span></div>
+                <div class="form-row"><div>Floating pill<span class="sub">Stays above full-screen apps; drag it to any edge</span></div><span class="switch"></span></div>
+                <div class="form-row"><div>Menu bar<span class="sub">Monochrome face icon, like other menu bar items</span></div>
+                  <span class="popup">Icon and time<div data-render="icon" data-name="updown" data-size="11"></div></span></div>
+              </div>
+              <div class="form-label">Motion</div>
+              <div class="form-group">
+                <div class="form-row"><div>Ambient motion<span class="sub">Corona shimmer, rising bubbles. Off when Reduce Motion is on.</span></div>
+                  <span class="popup">Subtle<div data-render="icon" data-name="updown" data-size="11"></div></span></div>
+                <div class="form-row"><div>Widgets<span class="sub">Right-click a widget and choose Edit Widget to give it its own face.</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="side-col">
+        <section class="side-card">
+          <h3>Each widget can wear its own face</h3>
+          <p>Standard Edit Widget panel, powered by an App Intent parameter. Keep Growth rings as your “Today” widget next to an Eclipse timer.</p>
+          <div class="edit-stage">
+            <div class="wallpaper"><div data-render="contours" data-w="600" data-h="330"></div></div>
+            <div data-render="facewidget" data-face="tide" data-size="small" data-state="focus"></div>
+            <div class="cfg">
+              <div class="cfg-head"><b>Olivine</b><span>See your session at a glance.</span></div>
+              <div class="cfg-row">Face<span class="popup"><div data-render="mbglyph" data-face="tide" data-size="13"></div>Tide<div data-render="icon" data-name="updown" data-size="11"></div></span></div>
+              <div class="cfg-row">Show<span class="popup">Current session<div data-render="icon" data-name="updown" data-size="11"></div></span></div>
+              <div style="height:96px"></div>
+              <span class="cfg-done">Done</span>
+              <div class="menu" id="menu"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-card">
+          <h3>Quick switch from the menu bar</h3>
+          <p>A row at the bottom of the popover. The notch island and pill change the moment you click.</p>
+          <div class="qs">
+            <div class="po-today"><span class="eyebrow neutral">Face</span><span class="dim" style="font-size:12px">5 faces</span></div>
+            <div class="qs-row" id="qs"></div>
+          </div>
+          <div class="island-stage">
+            <div class="wallpaper"><div data-render="contours" data-w="600" data-h="80"></div></div>
+            <div data-render="island" data-face="eclipse" data-state="focus" data-class="inline"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="board-foot">
+      <div class="legend">
+        <span>Radio group <em>arrow keys move, VoiceOver reads “Eclipse, selected, 1 of 5”</em></span>
+        <span>No Save button <em>settings apply instantly</em></span>
+        <span>Per-widget <em>stored in the widget’s App Intent configuration</em></span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const PICKS = [
+      ['eclipse', 'Eclipse', 'celestial'],
+      ['tide', 'Tide', 'Liquid Glass'],
+      ['dots', 'Dot matrix', 'graphic'],
+      ['rings', 'Growth rings', 'your day'],
+      ['ascent', 'Ascent', 'cartographic'],
+    ];
+    document.getElementById('picks').innerHTML = PICKS.map(([id, name, kind], i) => `
+      <div class="pick${i === 0 ? ' sel' : ''}" role="radio" aria-checked="${i === 0}">
+        <div class="pick-plate"><div data-render="face" data-face="${id}" data-state="focus" data-size="132" data-bare="1"></div></div>
+        ${i === 0 ? '<span class="check"><div data-render="icon" data-name="check" data-size="12"></div></span>' : ''}
+        <b>${name}</b><small>${kind}</small>
+      </div>`).join('');
+    document.getElementById('menu').innerHTML = PICKS.map(([id, name], i) => `
+      <div class="menu-item${i === 3 ? ' hl' : ''}">
+        <span class="tick">${i === 1 ? '<div data-render="icon" data-name="check" data-size="12"></div>' : ''}</span>
+        <div data-render="mbglyph" data-face="${id}" data-size="14"></div>${name}
+      </div>`).join('');
+    document.getElementById('qs').innerHTML = PICKS.map(([id, name], i) => `
+      <div class="qs-item${i === 0 ? ' sel' : ''}">
+        <div class="qs-plate"><div data-render="face" data-face="${id}" data-state="focus" data-size="52" data-bare="1"></div></div>${name}
+      </div>`).join('');
+  </script>
+</body>
+</html>

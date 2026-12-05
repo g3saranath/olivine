@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olivine — Desktop scene</title>
+  <link rel="stylesheet" href="olivine.css" />
+  <script src="olivine.js"></script>
+</head>
+<body>
+  <main class="desktop">
+    <div class="wallpaper"><div data-render="contours"></div></div>
+
+    <header class="menubar">
+      <div class="mb-left">
+        <span class="mb-apple">&#xF8FF;</span>
+        <strong>Xcode</strong>
+        <span>File</span><span>Edit</span><span>View</span><span>Find</span><span>Navigate</span>
+        <span>Editor</span><span>Product</span><span>Window</span><span>Help</span>
+      </div>
+      <div class="mb-right">
+        <div data-render="status" data-state="auto"></div>
+        <div data-render="icon" data-name="wifi" data-size="16"></div>
+        <div data-render="icon" data-name="battery" data-size="20"></div>
+        <div data-render="icon" data-name="search" data-size="15"></div>
+        <div data-render="icon" data-name="control" data-size="16"></div>
+        <div data-render="clock" data-state="auto"></div>
+      </div>
+    </header>
+    <div class="notch"></div>
+
+    <div class="widgets-col">
+      <div data-render="widget" data-size="medium" data-state="auto"></div>
+      <div data-render="widget" data-size="large" data-state="auto"></div>
+    </div>
+
+    <div data-render="editor"></div>
+
+    <div class="pill-dock">
+      <div data-render="pill" data-twist="vernier" data-state="auto" data-expanded="hover"></div>
+    </div>
+
+    <div data-render="popover" data-state="auto" data-if="popover"></div>
+    <div data-render="notification" data-if="notify"></div>
+    <div data-render="cursor" data-if="hover"></div>
+  </main>
+</body>
+</html>

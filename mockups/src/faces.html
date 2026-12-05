@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olivine — Faces</title>
+  <link rel="stylesheet" href="olivine.css" />
+  <script src="olivine.js"></script>
+  <script src="faces.js"></script>
+</head>
+<body>
+  <main class="board" style="width:1800px">
+    <header class="board-head">
+      <div>
+        <div class="kicker">Olivine · 05 — Faces</div>
+        <h1>Eight ways to see a session</h1>
+        <p>Like watch faces: one timer, eight visual languages. Pick a face for the notch island, the pill and every widget. Each shows 07:18 left in a block, beside its flow-drift and break states.</p>
+      </div>
+      <div data-render="palette"></div>
+    </header>
+
+    <div class="faces-grid" id="grid"></div>
+
+    <footer class="board-foot">
+      <div class="legend">
+        <span data-state="focus"><div data-render="glyph" data-state="focus"></div>Focus <em>brass</em></span>
+        <span data-state="flow"><div data-render="glyph" data-state="flow"></div>Flow drift <em>bright brass</em></span>
+        <span data-state="break"><div data-render="glyph" data-state="break"></div>Break <em>olive</em></span>
+        <span>Menu bar <em>monochrome template glyphs</em></span>
+      </div>
+      <span>Every face shares the same states, VoiceOver labels and Reduce Motion fallbacks.</span>
+    </footer>
+  </main>
+
+  <script>
+    const FACES = [
+      ['eclipse', 'Eclipse', 'celestial', 'A brass sun slips behind an obsidian moon. Totality at 25:00 is your flow; on break the light returns in olive.'],
+      ['tide', 'Tide', 'Liquid Glass', 'A glass vial fills with molten brass as you focus, brims over in flow, then drains olive as you spend your earned rest.'],
+      ['dots', 'Dot matrix', 'graphic', 'Twenty-five lit rivets, one per minute, over a dot-matrix clock. Flow drift spills into a sixth column.'],
+      ['rings', 'Growth rings', 'your day', 'The day as a cross-section. Each session lays down a brass ring, breaks leave thin olive lines, and the newest ring is still being drawn.'],
+      ['ascent', 'Ascent', 'cartographic', 'Climb a contour map to the 25-minute summit, walk the ridge while you’re in flow, then descend into the olive valley.'],
+      ['flap', 'Split-flap', 'mechanical', 'A departure board in obsidian and brass. Twenty-five slats flip one by one as the block passes.'],
+      ['sundial', 'Sundial', 'material', 'A spun-brass dial with a shadow for a hand. On break the plate weathers to olive verdigris.'],
+      ['type', 'Monolith', 'typographic', 'The minutes are the meter. Giant numerals fill with molten brass, then drain olive on break.'],
+    ];
+    document.getElementById('grid').innerHTML = FACES.map(([id, name, kind, desc], i) => `
+      <article class="face-tile">
+        <div class="face-plate"><span class="num">0${i + 1}</span><div data-render="face" data-face="${id}" data-state="focus" data-size="300"></div></div>
+        <div class="face-meta"><h3>${name}<em>${kind}</em></h3><p>${desc}</p></div>
+        <div class="face-states">
+          <div class="mini"><div class="mini-plate"><div data-render="face" data-face="${id}" data-state="flow" data-size="80" data-bare="1"></div></div>
+            <span data-state="flow"><div data-render="glyph" data-state="flow" data-size="9"></div>Flow drift</span></div>
+          <div class="mini"><div class="mini-plate"><div data-render="face" data-face="${id}" data-state="break" data-size="80" data-bare="1"></div></div>
+            <span data-state="break"><div data-render="glyph" data-state="break" data-size="9"></div>Break</span></div>
+          <div class="mb-sample"><span>Menu bar</span><span class="mb-chip"><div data-render="mbglyph" data-face="${id}"></div>${id === 'rings' ? '2h 01m' : '07:18'}</span></div>
+        </div>
+      </article>`).join('');
+  </script>
+</body>
+</html>

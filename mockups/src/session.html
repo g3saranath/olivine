@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olivine — How a session flows</title>
+  <link rel="stylesheet" href="olivine.css" />
+  <script src="olivine.js"></script>
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div>
+        <div class="kicker">Olivine · 03 — How a session flows</div>
+        <h1>Focus without the alarm</h1>
+        <p>Olivine keeps the 25-minute rhythm but drops the jolt. You name what you're working on, the clock stays quiet, and when time is up it drifts with you and banks the rest you've earned.</p>
+      </div>
+      <div data-render="palette"></div>
+    </header>
+
+    <section class="steps">
+      <article class="step">
+        <div class="step-n">01</div>
+        <h3>Set an intent</h3>
+        <div class="step-ui">
+          <div class="intent-ui">
+            <div class="chips"><span class="chip sel">Code</span><span class="chip">Write</span><span class="chip">Design</span><span class="chip">Read</span></div>
+            <div class="field"><span class="ph">Intent</span>Finish the timeline provider<i class="caret"></i></div>
+            <span class="seg" style="align-self:flex-start"><span>15</span><span class="on">25</span><span>45</span><span>60 min</span></span>
+          </div>
+        </div>
+        <p>A three-second ritual before the clock starts. The intent rides beside the timer, so a wandering glance lands back on the task.</p>
+        <div data-render="icon" data-name="arrow" data-class="arrow"></div>
+      </article>
+
+      <article class="step">
+        <div class="step-n" data-state="focus"><div data-render="glyph" data-state="focus" data-size="10"></div>02</div>
+        <h3>Focus</h3>
+        <div class="step-ui stage"><div data-render="pill" data-twist="vernier" data-state="focus" data-compact="1"></div></div>
+        <p>The instrument stays still: tabular digits that never jitter, no pulsing, no motion while you work.</p>
+        <div data-render="icon" data-name="arrow" data-class="arrow"></div>
+      </article>
+
+      <article class="step">
+        <div class="step-n" data-state="flow"><div data-render="glyph" data-state="flow" data-size="10"></div>03</div>
+        <h3>Flow drift</h3>
+        <div class="step-ui stage"><div data-render="pill" data-twist="vernier" data-state="flow" data-compact="1"></div></div>
+        <p>At 00:00 there's no alarm, only a soft brass shift past the horizon line. Keep going; every 5 min focused banks 1 min of rest.</p>
+        <div data-render="icon" data-name="arrow" data-class="arrow"></div>
+      </article>
+
+      <article class="step">
+        <div class="step-n" data-state="break"><div data-render="glyph" data-state="break" data-size="10"></div>04</div>
+        <h3>Earned break</h3>
+        <div class="step-ui stage"><div data-render="pill" data-twist="vernier" data-state="break" data-compact="1"></div></div>
+        <p>Olive replaces brass and the pill offers one prompt. Resume when you're ready; nothing starts on its own.</p>
+        <div data-render="icon" data-name="arrow" data-class="arrow"></div>
+      </article>
+
+      <article class="step">
+        <div class="step-n">05</div>
+        <h3>Field ledger</h3>
+        <div class="step-ui">
+          <div class="intent-ui" style="gap:0"><div data-render="day" data-state="focus"></div></div>
+        </div>
+        <p>Every 5 minutes becomes a block. Interrupted at minute 17? Three blocks stay banked, with no broken streak.</p>
+      </article>
+    </section>
+
+    <div class="sub-title"><h2>Interaction ideas</h2><span>Small, native touches that make it feel like an instrument, not an app</span></div>
+
+    <section class="ideas">
+      <article class="idea">
+        <h3>Bezel dial</h3>
+        <div class="idea-ui stage" style="align-items:flex-end"><div data-render="dial"></div></div>
+        <p>Two-finger scroll over the pill or popover to dial the duration, with a soft detent every 5 minutes, like turning a watch bezel.</p>
+      </article>
+
+      <article class="idea">
+        <h3>Capture &amp; return</h3>
+        <div class="idea-ui">
+          <div class="panel-ui" style="align-items:center">
+            <div data-render="pill" data-twist="vernier" data-state="paused" data-compact="1"></div>
+            <div class="field" style="width:100%;margin-top:4px"><span class="ph">Left off at</span>retry logic in AuthClient<i class="caret"></i></div>
+            <div style="display:flex;gap:6px;width:100%"><span class="btn primary grow" data-state="focus"><span data-render="icon" data-name="play" data-size="10"></span>Resume</span><span class="btn">End session</span></div>
+          </div>
+        </div>
+        <p>Pausing asks for one line of context. When you come back, it's waiting beside the clock so you re-enter flow in seconds.</p>
+      </article>
+
+      <article class="idea">
+        <h3>Meeting-aware sprint</h3>
+        <div class="idea-ui">
+          <div class="panel-ui" data-state="focus">
+            <div class="cal-row"><span class="bar"></span><div>Design review<small>10:45 – 11:15 · Calendar</small></div></div>
+            <div style="font-size:12.5px;color:var(--ink-2);padding:2px 2px 0">18 minutes until your next meeting.</div>
+            <div style="display:flex;gap:6px"><span class="btn primary grow"><span data-render="icon" data-name="play" data-size="10"></span>Start 18m sprint</span><span class="btn">25m anyway</span></div>
+          </div>
+        </div>
+        <p>Opt-in EventKit peek. Instead of a 25-minute block that collides with a call, Olivine offers a sprint that ends on time.</p>
+      </article>
+
+      <article class="idea">
+        <h3>Focus sync &amp; sound</h3>
+        <div class="idea-ui">
+          <div class="panel-ui" style="gap:14px">
+            <div class="set-row"><div data-render="icon" data-name="moon" data-size="15"></div>Turn on Work Focus<span class="switch on"></span></div>
+            <div class="set-row"><div data-render="icon" data-name="sound" data-size="15"></div>Brown noise<span class="switch on"></span></div>
+            <div class="set-row"><span class="level"></span></div>
+            <div class="set-row"><div data-render="icon" data-name="capsule" data-size="15"></div>Strict mode (no drift)<span class="switch"></span></div>
+          </div>
+        </div>
+        <p>App Intents switch macOS Focus on and off with each block. Optional procedural noise fades in with focus and out on break.</p>
+      </article>
+    </section>
+
+    <footer class="board-foot">
+      <div class="legend">
+        <span data-state="focus"><div data-render="glyph" data-state="focus"></div>Brass <em>is focus</em></span>
+        <span data-state="break"><div data-render="glyph" data-state="break"></div>Olive <em>is rest</em></span>
+        <span>One brass button <em>per surface</em></span>
+        <span>Reduce Motion <em>fades only</em></span>
+      </div>
+      <span>Active notifications only, never Time Sensitive.</span>
+    </footer>
+  </main>
+</body>
+</html>
