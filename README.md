@@ -48,8 +48,6 @@ The images above are rendered from the app's own SwiftUI views (`Scripts/screens
 
 ## Design
 
-Olivine started as a set of HTML design boards (in `mockups/`), which the app was built from.
-
 | | |
 | --- | --- |
 | ![Olivine on a dark desktop during a focus session](docs/images/mockups/01-desktop-dark-focus.jpg) | ![Olivine on a light desktop during a break, with the island expanded](docs/images/mockups/02-desktop-light-break.jpg) |
