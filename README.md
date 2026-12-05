@@ -46,21 +46,6 @@ The same timer, five ways to see it. Pick one in Settings › Faces, give any wi
 
 The images above are rendered from the app's own SwiftUI views (`Scripts/screenshots.sh`), in the dark or light appearance to match your GitHub theme.
 
-## Design
-
-| | |
-| --- | --- |
-| ![Olivine on a dark desktop during a focus session](docs/images/mockups/01-desktop-dark-focus.jpg) | ![Olivine on a light desktop during a break, with the island expanded](docs/images/mockups/02-desktop-light-break.jpg) |
-| ![Faces on the desktop, dark](docs/images/mockups/10-hero-dark-focus.jpg) | ![Faces on the desktop, light](docs/images/mockups/11-hero-light-break.jpg) |
-| ![Four twists on the floating pill, dark](docs/images/mockups/03-twists-dark.jpg) | ![Four twists on the floating pill, light](docs/images/mockups/04-twists-light.jpg) |
-| ![How a session flows from focus through flow to a break, dark](docs/images/mockups/05-session-flow-dark.jpg) | ![How a session flows from focus through flow to a break, light](docs/images/mockups/06-session-flow-light.jpg) |
-| ![Picking a face, dark](docs/images/mockups/12-face-picker-dark.jpg) | ![Picking a face, light](docs/images/mockups/13-face-picker-light.jpg) |
-| ![Eight face concepts, dark](docs/images/mockups/08-faces-dark.jpg) | ![Eight face concepts, light](docs/images/mockups/09-faces-light.jpg) |
-
-The face boards explored eight concepts; Eclipse, Tide, Dot matrix, Growth rings and Ascent made it into the app.
-
-![Desktop widgets in both appearances](docs/images/mockups/07-widgets-family.jpg)
-
 ## Build and run
 
 Needs macOS 26 and the Swift 6.2+ toolchain. Command Line Tools are enough; Xcode is only needed for the widget extension.
